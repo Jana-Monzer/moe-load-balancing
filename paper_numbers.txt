@@ -1,0 +1,55 @@
+ [fig_training] expert 5: peak load 2.67x at step 100; biases at step 1000 range -0.016 to 0.054
+
+SECOND SCHEDULE (cell 5d), phase means over seeds: MaxVio | dropped at 1.25x | loss
+  frozen   mixed: 0.21 |  0.5% | +0.000 (0.0%)  ||  code-heavy: 1.44 | 24.8% | +0.000 (0.0%)  ||  science-heavy: 0.74 | 10.9% | +0.000 (0.0%)  ||  code-heavy 2: 1.41 | 23.7% | +0.000 (0.0%)  ||  last 5 batches dropped 20.4%
+  u=0.001  mixed: 0.22 |  0.6% | +0.000 (0.0%)  ||  code-heavy: 1.39 | 21.6% | +0.000 (0.0%)  ||  science-heavy: 0.79 | 11.4% | +0.000 (0.0%)  ||  code-heavy 2: 1.29 | 18.8% | +0.001 (0.0%)  ||  last 5 batches dropped 13.1%
+  u=0.01   mixed: 0.27 |  0.9% | +0.001 (0.0%)  ||  code-heavy: 1.01 | 13.5% | +0.016 (0.5%)  ||  science-heavy: 0.66 |  9.1% | +0.007 (0.2%)  ||  code-heavy 2: 1.05 | 15.1% | +0.011 (0.3%)  ||  last 5 batches dropped 5.7%
+  u=0.05   mixed: 0.52 |  4.6% | +0.006 (0.1%)  ||  code-heavy: 1.26 | 16.8% | +0.281 (8.6%)  ||  science-heavy: 0.98 | 11.2% | +0.083 (2.0%)  ||  code-heavy 2: 1.36 | 18.8% | +0.312 (9.5%)  ||  last 5 batches dropped 14.3%
+
+TABLE I  (mean ± std over seeds)
+method                                  n        val loss    batch MaxVio   global MaxVio      dead %        spec. MI    shift peak
+No balancing                            3   4.468 ± 0.007   2.063 ± 0.209   2.076 ± 0.209  22.9± 5.3   0.130 ± 0.015   2.39 ± 0.17
+Penalty α=0.001                         3   4.466 ± 0.012   1.070 ± 0.227   1.096 ± 0.224   0.0± 0.0   0.172 ± 0.010   1.73 ± 0.16
+Penalty α=0.01                          3   4.463 ± 0.012   0.246 ± 0.018   0.168 ± 0.021   0.0± 0.0   0.194 ± 0.008   1.56 ± 0.11
+Penalty α=0.1                           3   4.474 ± 0.005   0.158 ± 0.012   0.045 ± 0.006   0.0± 0.0   0.058 ± 0.006   0.78 ± 0.02
+Penalty per-seq. α=0.01                 3   4.473 ± 0.008   0.152 ± 0.005   0.132 ± 0.012   0.0± 0.0   0.008 ± 0.001   0.39 ± 0.03
+Loss-free sign u=0.001                  3   4.472 ± 0.005   0.227 ± 0.020   0.047 ± 0.014   0.0± 0.0   0.198 ± 0.012   1.58 ± 0.05
+Loss-free sign u=0.01                   3   4.466 ± 0.009   0.325 ± 0.014   0.202 ± 0.025   0.0± 0.0   0.215 ± 0.005   1.61 ± 0.18
+Loss-free prop. u=0.001                 3   4.467 ± 0.004   0.223 ± 0.018   0.035 ± 0.005   0.0± 0.0   0.198 ± 0.021   1.56 ± 0.08
+Penalty α=0.01, sigmoid                 1   4.471 ± 0.000   0.220 ± 0.000   0.093 ± 0.000   0.0± 0.0   0.170 ± 0.000   1.80 ± 0.00
+Loss-free sign u=0.001, sigmoid         1   4.485 ± 0.000   0.223 ± 0.000   0.053 ± 0.000   0.0± 0.0   0.180 ± 0.000   1.27 ± 0.00
+Per-domain validation loss (mean):
+  none      code 3.061  math 5.047  science 4.173  general 5.592
+  aux001    code 3.068  math 5.050  science 4.162  general 5.585
+  aux01     code 3.060  math 5.046  science 4.160  general 5.586
+  aux1      code 3.073  math 5.051  science 4.172  general 5.602
+  auxseq    code 3.078  math 5.046  science 4.172  general 5.598
+  lfsign    code 3.067  math 5.059  science 4.166  general 5.598
+  lfsign01  code 3.062  math 5.050  science 4.163  general 5.588
+  lfprop    code 3.062  math 5.054  science 4.165  general 5.589
+  auxsig    code 3.063  math 5.051  science 4.170  general 5.601
+  lfsig     code 3.088  math 5.070  science 4.177  general 5.605
+
+TABLE II  (frozen shift test; drops in % of token slots)
+method     MaxVio mix/math/code    drop@1.25 mix/math/code    code drop @1.0/1.25/1.5
+none             2.07/2.21/2.14             32.8/36.5/37.0             46.0/37.0/30.0
+aux01            0.25/0.95/1.33              0.6/10.6/22.0             30.6/22.0/14.6
+aux1             0.15/0.50/0.64                0.0/3.6/7.9               17.1/7.9/3.1
+auxseq           0.15/0.25/0.26                0.0/0.6/0.8                6.9/0.8/0.1
+lfsign           0.23/0.79/1.34               0.4/9.3/22.0             31.5/22.0/14.7
+lfprop           0.22/0.89/1.32              0.3/10.1/22.7             32.5/22.7/14.5
+adapt            0.27/0.50/0.92               0.8/3.8/11.4              19.6/11.4/6.5
+
+TABLE III  (bias adaptation at inference, code-heavy phase)
+  frozen   MaxVio 1.34 | dropped 22.0% | last 5 batches 23.1% | Δloss +0.000 (0.0%) | mixed-phase MaxVio 0.23
+  u=0.001  MaxVio 1.27 | dropped 19.6% | last 5 batches 17.2% | Δloss +0.001 (0.0%) | mixed-phase MaxVio 0.22
+  u=0.01   MaxVio 0.92 | dropped 11.4% | last 5 batches  6.6% | Δloss +0.047 (1.4%) | mixed-phase MaxVio 0.27
+  u=0.05   MaxVio 1.33 | dropped 16.8% | last 5 batches 16.1% | Δloss +0.394 (11.8%) | mixed-phase MaxVio 0.57
+
+PREDICTION CHECK (Eq. 5): expected load is linear in the domain mix
+  lfsig seed 0: balanced pred 0.05 / meas 0.21 | math-heavy pred 0.85 / meas 0.91 | code-heavy pred 1.09 / meas 1.09
+  lfsign seed 0: balanced pred 0.03 / meas 0.21 | math-heavy pred 0.69 / meas 0.75 | code-heavy pred 1.39 / meas 1.39
+  lfsign seed 1: balanced pred 0.07 / meas 0.25 | math-heavy pred 0.89 / meas 0.94 | code-heavy pred 1.24 / meas 1.26
+  lfsign seed 2: balanced pred 0.04 / meas 0.22 | math-heavy pred 0.62 / meas 0.69 | code-heavy pred 1.35 / meas 1.37
+
+paper figures saved to /content/drive/MyDrive/moe_project/figures/paper
